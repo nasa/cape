@@ -3871,7 +3871,7 @@ class FMDataBook(DataBookComp):
             kth = topts.get('theta', 0.0)
             kps = topts.get('psi', 0.0)
             # Extract roll
-            if isinstance(kph, (float, np.float)):
+            if isinstance(kph, (float, np.floating)):
                 # Singleton
                 phi = kph*deg * np.ones_like(mask)
             elif isinstance(kph, np.ndarray):
@@ -3884,7 +3884,7 @@ class FMDataBook(DataBookComp):
                 # Positive roll
                 phi = self[kph][mask]*deg
             # Extract pitch
-            if isinstance(kth, (float, np.float)):
+            if isinstance(kth, (float, np.floating)):
                 # Singleton
                 theta = kth*deg * np.ones_like(mask)
             elif isinstance(kth, np.ndarray):
@@ -3897,7 +3897,7 @@ class FMDataBook(DataBookComp):
                 # Positive pitch
                 theta = self[kth][mask]*deg
             # Extract yaw
-            if isinstance(kps, (float, np.float)):
+            if isinstance(kps, (float, np.floating)):
                 # Singleton
                 psi = kps*deg * np.ones_like(mask)
             elif isinstance(kps, np.ndarray):
@@ -3980,7 +3980,7 @@ class FMDataBook(DataBookComp):
                 # Get the value.
                 k = topts[c]
                 # Check if it's a number.
-                if not isinstance(k, (float, int, np.float)):
+                if not isinstance(k, (float, int, np.floating)):
                     # Assume they meant to flip it.
                     k = -1.0
                 # Loop through suffixes

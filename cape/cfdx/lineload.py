@@ -46,7 +46,7 @@ from . import databook
 from . import casecntl
 from .options import odict
 from ..util import RangeString
-from ..dkit.rdb import DataKit
+from ..dkit.rdb import DataKit, trapz
 
 # Placeholder variables for plotting functions.
 plt = 0
@@ -2131,8 +2131,8 @@ class CaseLL(object):
             * 2017-02-02 ``@ddalle``: v1.0
         """
         # Get the current loads
-        CN0  = np.trapz(self.CN,  self.x)
-        CLM0 = np.trapz(self.CLM, self.x)
+        CN0  = trapz(self.CN,  self.x)
+        CLM0 = trapz(self.CLM, self.x)
         # Dimensionality of line load vector
         nx = len(self.x)
         # Check dimension count of the dispersions matrix
@@ -2166,8 +2166,8 @@ class CaseLL(object):
         dCLM = np.zeros(n)
         # Loop through modes
         for i in range(n):
-            dCN[i] = np.trapz(UCN[:, i], self.x)
-            dCLM[i] = np.trapz(UCN[:, i]*(xMRP-self.x), self.x)
+            dCN[i] = trapz(UCN[:, i], self.x)
+            dCLM[i] = trapz(UCN[:, i]*(xMRP-self.x), self.x)
         # Form matrix for linear system
         dC = np.array([dCN, dCLM])
         # First two equations: equality constraints on *CN* and *CLM*
@@ -2234,8 +2234,8 @@ class CaseLL(object):
             * 2017-02-02 ``@ddalle``: v1.0
         """
         # Get the current loads
-        CY0  = np.trapz(self.CY,  self.x)
-        CLN0 = np.trapz(-self.CLN, self.x)
+        CY0  = trapz(self.CY,  self.x)
+        CLN0 = trapz(-self.CLN, self.x)
         # Dimensionality of line load vector
         nx = len(self.x)
         # Check dimension count of the dispersions matrix
@@ -2269,8 +2269,8 @@ class CaseLL(object):
         dCLN = np.zeros(n)
         # Loop through modes
         for i in range(n):
-            dCY[i]  = np.trapz(UCY[:, i], self.x)
-            dCLN[i] = np.trapz(UCY[:, i]*(self.x-xMRP), self.x)
+            dCY[i]  = trapz(UCY[:, i], self.x)
+            dCLN[i] = trapz(UCY[:, i]*(self.x-xMRP), self.x)
         # Form matrix for linear system
         dC = np.array([dCY, dCLN])
         # First two equations: equality constraints on *CN* and *CLM*
@@ -2322,8 +2322,8 @@ class CaseLL(object):
             * 2016-12-27 ``@ddalle``: v1.0
         """
         # Get the current loads
-        CN0  = np.trapz(self.CN,  self.x)
-        CLM0 = np.trapz(self.CLM, self.x)
+        CN0  = trapz(self.CN,  self.x)
+        CLM0 = trapz(self.CLM, self.x)
         # Correction values
         dCN  = CN - CN0
         dCLM = CLM - CLM0
@@ -2331,8 +2331,8 @@ class CaseLL(object):
         if np.abs(dCN) <= 1e-4 and np.abs(dCLM) <= 1e-4:
             return
         # Integrated values from the input functions
-        dCN1 = np.trapz(CN1, self.x)
-        dCN2 = np.trapz(CN2, self.x)
+        dCN1 = trapz(CN1, self.x)
+        dCN2 = trapz(CN2, self.x)
         # Normalize so that dCN == 1.0 unless this would cause an issue
         if np.abs(dCN1) > 1e-4:
             CN1 = CN1/dCN1
@@ -2344,8 +2344,8 @@ class CaseLL(object):
         CLM1 = (xMRP - self.x) * CN1
         CLM2 = (xMRP - self.x) * CN2
         # Integrated values of $\Delta C_{LM}$
-        dCLM1 = np.trapz(CLM1, self.x)
-        dCLM2 = np.trapz(CLM2, self.x)
+        dCLM1 = trapz(CLM1, self.x)
+        dCLM2 = trapz(CLM2, self.x)
         # Form matrix
         A = np.array([[dCN1, dCN2], [dCLM1, dCLM2]])
         # Check for error
@@ -2394,8 +2394,8 @@ class CaseLL(object):
             * 2016-12-27 ``@ddalle``: v1.0
         """
         # Get the current loads
-        CY0  = np.trapz(self.CY,  self.x)
-        CLN0 = np.trapz(-self.CLN, self.x)
+        CY0  = trapz(self.CY,  self.x)
+        CLN0 = trapz(-self.CLN, self.x)
         # Correction values
         dCY  = CY - CY0
         dCLN = CLN - CLN0
@@ -2403,8 +2403,8 @@ class CaseLL(object):
         if np.abs(dCY) <= 1e-4 and np.abs(dCLN) <= 1e-4:
             return
         # Integrated values from the input functions
-        dCY1 = np.trapz(CY1, self.x)
-        dCY2 = np.trapz(CY2, self.x)
+        dCY1 = trapz(CY1, self.x)
+        dCY2 = trapz(CY2, self.x)
         # Normalize so that dCN == 1.0 unless this would cause an issue
         if np.abs(dCY1) > 1e-4:
             CY1 = CY1/dCY1
@@ -2416,8 +2416,8 @@ class CaseLL(object):
         CLN1 = (xMRP - self.x) * CY1
         CLN2 = (xMRP - self.x) * CY2
         # Integrated values of $\Delta C_{LM}$
-        dCLN1 = np.trapz(-CLN1, self.x)
-        dCLN2 = np.trapz(-CLN2, self.x)
+        dCLN1 = trapz(-CLN1, self.x)
+        dCLN2 = trapz(-CLN2, self.x)
         # Form matrix
         A = np.array([[dCY1, dCY2], [dCLN1, dCLN2]])
         # Check for error
@@ -2454,14 +2454,14 @@ class CaseLL(object):
             * 2016-12-27 ``@ddalle``: v1.0
         """
         # Get the current loads
-        CA0  = np.trapz(self.CA,  self.x)
+        CA0  = trapz(self.CA,  self.x)
         # Correction values
         dCA = CA - CA0
         # Exit if close
         if np.abs(dCA) <= 1e-4:
             return
         # Integrated values from the input functions
-        dCA1 = np.trapz(CA1, self.x)
+        dCA1 = trapz(CA1, self.x)
         # Normalize
         if np.abs(dCA1) > 1e-4:
             CA1 /= dCA1
@@ -2496,14 +2496,14 @@ class CaseLL(object):
             * 2016-12-27 ``@ddalle``: v1.0
         """
         # Get the current loads
-        CLL0 = np.trapz(self.CLL, self.x)
+        CLL0 = trapz(self.CLL, self.x)
         # Correction values
         dCLL = CLL - CLL0
         # Exit if close
         if np.abs(dCLL) <= 1e-4:
             return
         # Integrated values from the input functions
-        dCLL1 = np.trapz(CLL1, self.x)
+        dCLL1 = trapz(CLL1, self.x)
         # Normalize
         if np.abs(dCLL1) > 1e-4:
             CLL1 /= dCLL1

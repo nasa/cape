@@ -63,6 +63,9 @@ from ..tnakit import kwutils
 from ..tnakit import typeutils
 
 
+# NumPy 2.0 renamed trapz() to trapezoid(), and 2.4 removed the old name
+trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 # Accepted list for response_method
 RESPONSE_METHODS = [
     None,
@@ -11316,10 +11319,10 @@ class DataKit(BaseData):
                 # Trapezoidal integration
                 if ndx == 1:
                     # Common *x* coords
-                    y[i] = np.trapz(v[:, i], x)
+                    y[i] = trapz(v[:, i], x)
                 else:
                     # Select *x* column
-                    y[i] = np.trapz(v[:, i], x[:, i])
+                    y[i] = trapz(v[:, i], x[:, i])
                 # Go to next interval
                 continue
             # Check *x* dimension
